@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>You've found something lost</title>
+<meta name="description" content="If you've found this page, you've discovered an item that belongs to its owner, who will likely pay a reward to get it back.">
+<style>
+  :root {
+    --ink: #2e2a26;
+    --paper: #faf7f2;
+    --accent: #8a6d4b;
+    --accent-soft: #e9dfd2;
+    --line: #ddd2c4;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background: var(--paper);
+    color: var(--ink);
+    line-height: 1.6;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 2rem 1.25rem 4rem;
+  }
+  .card {
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 14px;
+    box-shadow: 0 6px 30px rgba(46,42,38,.08);
+    max-width: 560px;
+    width: 100%;
+    padding: 2.5rem 2rem;
+  }
+  .tag {
+    display: inline-block;
+    font-size: .8rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--accent);
+    border: 1px solid var(--accent-soft);
+    background: var(--accent-soft);
+    border-radius: 999px;
+    padding: .3rem .9rem;
+    margin-bottom: 1.25rem;
+  }
+  h1 {
+    font-size: 1.9rem;
+    font-weight: normal;
+    margin-bottom: 1rem;
+    line-height: 1.25;
+  }
+  p.lead { margin-bottom: 1rem; }
+  p.lead strong { color: var(--accent); }
+  .how {
+    background: var(--paper);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1rem 1.25rem;
+    margin: 1.25rem 0 1.75rem;
+    font-size: .95rem;
+  }
+  .how li { margin-left: 1.2rem; margin-bottom: .35rem; }
+  form { text-align: left; }
+  label {
+    display: block;
+    font-size: .85rem;
+    letter-spacing: .05em;
+    margin: 1rem 0 .3rem;
+  }
+  label span.opt { color: #9a8d7c; font-size: .8rem; }
+  input[type=text], input[type=email], input[type=tel], textarea {
+    width: 100%;
+    font-family: inherit;
+    font-size: 1rem;
+    color: var(--ink);
+    background: #fff;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: .65rem .8rem;
+  }
+  input:focus, textarea:focus {
+    outline: 2px solid var(--accent-soft);
+    border-color: var(--accent);
+  }
+  textarea { resize: vertical; min-height: 90px; }
+  .hp { position: absolute; left: -9999px; opacity: 0; height: 0; overflow: hidden; }
+  .hp-input { position: absolute; left: -9999px; opacity: 0; width: 1px; height: 1px; overflow: hidden; }
+  .photo-box {
+    display: block;
+    border: 1.5px dashed var(--line);
+    border-radius: 10px;
+    background: var(--paper);
+    padding: 1rem;
+    text-align: center;
+    cursor: pointer;
+    font-size: .95rem;
+    color: var(--accent);
+  }
+  .photo-box:hover { border-color: var(--accent); }
+  #photo-thumb { display: none; max-width: 100%; max-height: 220px; border-radius: 8px; margin: 0 auto; }
+  #photo-meta { display: none; font-size: .82rem; color: #9a8d7c; margin-top: .4rem; }
+  #photo-meta a { color: var(--accent); }
+  button {
+    width: 100%;
+    margin-top: 1.5rem;
+    font-family: inherit;
+    font-size: 1.05rem;
+    letter-spacing: .04em;
+    color: #fff;
+    background: var(--accent);
+    border: none;
+    border-radius: 999px;
+    padding: .85rem 1rem;
+    cursor: pointer;
+    transition: background .15s ease;
+  }
+  button:hover { background: #6f5539; }
+  button:disabled { opacity: .6; cursor: wait; }
+  .fineprint {
+    margin-top: 1.25rem;
+    font-size: .82rem;
+    color: #9a8d7c;
+  }
+  #thanks { display: none; text-align: center; padding: 1rem 0; }
+  #thanks h2 { font-weight: normal; margin-bottom: .75rem; }
+  #error { display: none; color: #a33; font-size: .9rem; margin-top: .9rem; }
+  footer {
+    margin-top: 2rem;
+    font-size: .8rem;
+    color: #b0a48f;
+    letter-spacing: .08em;
+  }
+  @media (max-width: 480px) {
+    .card { padding: 1.75rem 1.25rem; }
+    h1 { font-size: 1.55rem; }
+  }
+</style>
+</head>
+<body>
+
+<div class="card">
+  <div id="found">
+    <span class="tag">Found item</span>
+    <h1>You've found something that's lost</h1>
+    <p class="lead">If you've scanned a code or typed in this address, you've discovered an item that belongs to the owner of this site. It means something to them, and <strong>they will likely pay a reward to get it back</strong>.</p>
+    <div class="how">
+      <ol>
+        <li>Tell them what you've found using the form below.</li>
+        <li>Leave a way to reach you, email or phone.</li>
+        <li>They'll be in touch to arrange its return and your reward.</li>
+      </ol>
+    </div>
+
+    <form id="lost-form" novalidate>
+      <label for="item">What have you found?</label>
+      <input type="text" id="item" name="item" required placeholder="e.g. a black leather wallet, a set of keys&hellip;">
+
+      <label for="where">Where did you find it? <span class="opt">(optional)</span></label>
+      <input type="text" id="where" name="where" placeholder="e.g. on the train to Manchester, in a caf&eacute; in&hellip;">
+
+      <label for="details">Anything else worth knowing? <span class="opt">(optional)</span></label>
+      <textarea id="details" name="details" placeholder="Condition, distinguishing marks, when you found it&hellip;"></textarea>
+
+      <label for="name">Your name</label>
+      <input type="text" id="name" name="name" required placeholder="Your name">
+
+      <label for="contact">How can the owner reach you?</label>
+      <input type="text" id="contact" name="contact" required placeholder="Email address or phone number">
+
+      <label>A picture of the thing you've found <span class="opt">(optional)</span></label>
+      <label class="photo-box" for="photo" id="photo-box">
+        <span id="photo-prompt">Tap to take a photo or choose one from your library</span>
+        <img id="photo-thumb" alt="Your photo of the found item">
+      </label>
+      <input type="file" id="photo" name="photo" accept="image/*" class="hp-input">
+      <p id="photo-meta"><span id="photo-name"></span> <a href="#" id="photo-remove">Remove photo</a></p>
+
+      <input class="hp" type="text" name="company" tabindex="-1" autocomplete="off">
+
+      <button type="submit" id="send">Send it to the owner</button>
+      <p id="error">Sorry, that didn't send. Please try again in a moment.</p>
+      <p class="fineprint">Your details go straight to the item's owner and are used only to arrange its return.</p>
+    </form>
+  </div>
+
+  <div id="thanks">
+    <h2>Thank you. It's on its way to the owner</h2>
+    <p>They've received your message and will be in touch using the details you left, to arrange the item's return and your reward.</p>
+  </div>
+</div>
+
+<footer>lost.josi.uk</footer>
+
+<script>
+// FORM_ENDPOINT is the Google Apps Script web app URL that emails submissions
+// to 75@josi.uk. Set at deploy time.
+var FORM_ENDPOINT = "FORM_ENDPOINT_PLACEHOLDER";
+
+var photoData = null; // {name: string, data: base64 JPEG}
+
+function setPhoto(dataUrl, name) {
+  photoData = { name: name, data: dataUrl.split(',')[1] };
+  var thumb = document.getElementById('photo-thumb');
+  thumb.src = dataUrl;
+  thumb.style.display = 'block';
+  document.getElementById('photo-prompt').style.display = 'none';
+  document.getElementById('photo-name').textContent = name + ' attached.';
+  document.getElementById('photo-meta').style.display = 'block';
+}
+
+function clearPhoto() {
+  photoData = null;
+  var input = document.getElementById('photo');
+  input.value = '';
+  document.getElementById('photo-thumb').style.display = 'none';
+  document.getElementById('photo-prompt').style.display = 'inline';
+  document.getElementById('photo-meta').style.display = 'none';
+}
+
+document.getElementById('photo-remove').addEventListener('click', function (e) {
+  e.preventDefault();
+  clearPhoto();
+});
+
+document.getElementById('photo').addEventListener('change', function (e) {
+  var file = e.target.files && e.target.files[0];
+  if (!file) return;
+  var reader = new FileReader();
+  reader.onload = function () {
+    var img = new Image();
+    img.onload = function () {
+      var max = 1600;
+      var w = img.naturalWidth, h = img.naturalHeight;
+      if (Math.max(w, h) > max) {
+        var s = max / Math.max(w, h);
+        w = Math.round(w * s); h = Math.round(h * s);
+      }
+      var canvas = document.createElement('canvas');
+      canvas.width = w; canvas.height = h;
+      canvas.getContext('2d').drawImage(img, 0, 0, w, h);
+      setPhoto(canvas.toDataURL('image/jpeg', 0.8), file.name || 'photo.jpg');
+    };
+    img.onerror = function () { clearPhoto(); };
+    img.src = reader.result;
+  };
+  reader.readAsDataURL(file);
+});
+
+document.getElementById('lost-form').addEventListener('submit', function (e) {
+  e.preventDefault();
+  var form = e.target;
+  if (!form.item.value.trim() || !form.name.value.trim() || !form.contact.value.trim()) {
+    form.reportValidity && form.reportValidity();
+    return;
+  }
+  var btn = document.getElementById('send');
+  btn.disabled = true;
+  btn.textContent = 'Sending\u2026';
+  var data = {
+    item: form.item.value.trim(),
+    where: form.where.value.trim(),
+    details: form.details.value.trim(),
+    name: form.name.value.trim(),
+    contact: form.contact.value.trim(),
+    photo: photoData,
+    company: form.company.value,
+    page: location.href,
+    when: new Date().toISOString()
+  };
+  fetch(FORM_ENDPOINT, {
+    method: 'POST',
+    mode: 'no-cors',
+    headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+    body: JSON.stringify(data)
+  }).then(function () {
+    document.getElementById('found').style.display = 'none';
+    var t = document.getElementById('thanks');
+    t.style.display = 'block';
+    window.scrollTo(0, 0);
+  }).catch(function () {
+    btn.disabled = false;
+    btn.textContent = 'Send it to the owner';
+    document.getElementById('error').style.display = 'block';
+  });
+});
+</script>
+
+</body>
+</html>
